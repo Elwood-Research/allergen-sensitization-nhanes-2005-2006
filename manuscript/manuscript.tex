@@ -1,0 +1,285 @@
+\documentclass[12pt,letterpaper]{article}
+
+% Page layout
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\doublespacing
+
+% Essential packages
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Font and encoding
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+
+% Bibliography - natbib before hyperref
+\usepackage[numbers,sort&compress]{natbib}
+
+% Hyperref last with colorlinks
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% Title and author information
+\title{\textbf{Indoor Allergen Exposure and Allergic Sensitization in the U.S. Population: Analysis of the NHANES 2005--2006 Allergy Component}}
+
+\author{Elwood Research\\
+\small Independent Research\\
+\small \href{mailto:elwoodresearch@gmail.com}{elwoodresearch@gmail.com}}
+
+\date{February 2, 2026}
+
+\begin{document}
+
+\maketitle
+
+%----------------------------------------------------------------------
+% ABSTRACT
+%----------------------------------------------------------------------
+\begin{abstract}
+\noindent\textbf{Background:} Indoor allergen exposure is a major determinant of allergic sensitization, affecting respiratory health and quality of life. Understanding dose-response relationships between specific allergen exposures and sensitization patterns is essential for developing targeted prevention strategies.
+
+\noindent\textbf{Objective:} To examine associations between indoor allergen concentrations in bedroom dust and allergen-specific immunoglobulin E (IgE) sensitization in a nationally representative sample of the United States population.
+
+\noindent\textbf{Methods:} Cross-sectional analysis of the National Health and Nutrition Examination Survey (NHANES) 2005--2006 Allergy Component. Indoor allergen concentrations (dust mites, cat, dog, cockroach, mouse, mold) were measured in bedroom floor dust samples. Allergic sensitization was defined as allergen-specific serum IgE $\geq$ 0.35 kU/L. Survey-weighted logistic regression models estimated odds ratios (ORs) adjusted for age, sex, race/ethnicity, and poverty income ratio. Observations with extreme outliers ($|z| > 4$) were excluded.
+
+\noindent\textbf{Results:} Among 4,908 participants with complete data, 31.1\% (weighted) were sensitized to at least one indoor allergen. Dust mite sensitization was most prevalent (16--17\%), followed by cat (11.2\%), dog (10.6\%), cockroach (8.9\%), and mouse (8.1\%). In adjusted models, each log-unit increase in dust mite allergen concentration was associated with 10\% higher odds of sensitization (Der p 1: adjusted OR = 1.10, 95\% CI: 1.06--1.14, $p < 0.0001$; Der f 1: adjusted OR = 1.10, 95\% CI: 1.06--1.14, $p < 0.0001$). Dog allergen exposure was significantly associated with sensitization (adjusted OR = 1.06, 95\% CI: 1.02--1.10, $p = 0.0008$), as was cat allergen (adjusted OR = 1.05, $p = 0.0013$). Cockroach and mouse allergen exposures were not significantly associated with sensitization after adjustment for sociodemographic factors.
+
+\noindent\textbf{Conclusions:} Approximately one-third of the U.S. population is sensitized to indoor allergens. Dust mite and pet allergen exposures demonstrate significant dose-response relationships with sensitization, supporting allergen avoidance strategies. The attenuation of pest allergen associations after sociodemographic adjustment highlights the complex interplay between environmental exposure and social determinants of health.
+
+\noindent\textbf{Keywords:} allergen sensitization; dust mites; indoor allergens; immunoglobulin E; NHANES; environmental exposure
+\end{abstract}
+
+\newpage
+
+%----------------------------------------------------------------------
+% INTRODUCTION
+%----------------------------------------------------------------------
+\section{Introduction}
+
+Allergic sensitization to indoor allergens represents a substantial public health burden, affecting tens of millions of Americans and contributing to the development and exacerbation of allergic rhinitis, asthma, and atopic dermatitis \cite{salo2014prevalence}. The indoor environment---where Americans spend approximately 90\% of their time---serves as a primary site of allergen exposure, with household dust harboring a complex mixture of allergenic proteins derived from dust mites, pet dander, pest insects, and molds \cite{breysse2010indoor}.
+
+Understanding the dose-response relationships between specific allergen exposures and sensitization patterns is essential for developing evidence-based prevention and intervention strategies. The landmark work by Sporik and colleagues established that house dust mite allergen concentrations exceeding 2 micrograms per gram of dust are associated with increased sensitization risk, while concentrations above 10 micrograms per gram are associated with acute asthma symptoms \cite{sporik1990house}. Subsequent investigations have extended this paradigm to other indoor allergens, including cockroach allergens in urban environments \cite{rosenstreich1997cockroach} and mouse allergens in both inner-city and suburban settings \cite{phipatanakul2000mouse, matsui2009mouse}.
+
+The National Health and Nutrition Examination Survey (NHANES) 2005--2006 Allergy Component provides a unique opportunity to examine allergen exposure-sensitization relationships at the population level. This survey cycle included comprehensive household dust allergen measurements alongside allergen-specific immunoglobulin E (IgE) testing, enabling direct assessment of exposure-outcome associations in a nationally representative sample \cite{salo2014prevalence, thorne2015endotoxin}.
+
+Despite the wealth of data available, several knowledge gaps persist. First, while individual allergen thresholds have been established, the relative strength of associations across different allergen types within the same population remains incompletely characterized. Second, the extent to which sociodemographic factors confound or modify allergen-sensitization relationships requires further elucidation, particularly for pest allergens that are strongly associated with housing quality and neighborhood deprivation \cite{olmedo2011neighborhood, rauh2002deteriorated}. Third, population-level estimates of sensitization prevalence and exposure-sensitization effect sizes are needed to inform public health policy and clinical guidelines.
+
+The primary objective of this study was to examine associations between indoor allergen concentrations measured in bedroom dust and allergen-specific IgE sensitization in the U.S. population. We hypothesized that higher allergen concentrations would be positively associated with corresponding sensitization outcomes, with effect magnitudes varying by allergen type. Secondary objectives included characterizing sensitization prevalence by demographic subgroups and assessing the extent of sociodemographic confounding in allergen-sensitization relationships.
+
+%----------------------------------------------------------------------
+% METHODS
+%----------------------------------------------------------------------
+\section{Methods}
+
+\subsection{Study Design and Population}
+
+This cross-sectional study analyzed data from the National Health and Nutrition Examination Survey (NHANES) 2005--2006, a nationally representative survey of the civilian, non-institutionalized U.S. population conducted by the National Center for Health Statistics (NCHS). NHANES employs a complex, multistage probability sampling design with oversampling of certain demographic groups to ensure adequate representation \cite{salo2014prevalence}.
+
+The study population included participants aged 1 year and older who completed both household dust allergen sample collection and allergen-specific IgE testing as part of the NHANES Allergy Component. NHANES protocols were approved by the NCHS Research Ethics Review Board, and all participants (or parents/guardians for minors) provided written informed consent. This secondary analysis of de-identified public-use data did not require additional institutional review board approval.
+
+\subsection{Indoor Allergen Exposure Assessment}
+
+Household dust samples were collected from participants' bedroom floors using standardized vacuum sampling protocols as described in NHANES documentation. Dust samples were analyzed for concentrations of the following allergens: \textit{Dermatophagoides pteronyssinus} group 1 allergen (Der p 1), \textit{Dermatophagoides farinae} group 1 allergen (Der f 1), cat allergen (Fel d 1), dog allergen (Can f 1), German cockroach allergen (Bla g 1), mouse urinary protein (Mus m 1), and \textit{Alternaria alternata} allergen (Alt a 1).
+
+Allergen concentrations were expressed as nanograms per gram of dust (ng/g) or units per gram of dust (U/g) depending on the assay. Values below the limit of detection (LOD) were replaced with LOD$/\sqrt{2}$ prior to analysis, a standard approach for left-censored environmental data that provides unbiased estimates for log-normal distributions. All allergen concentrations were natural log-transformed for regression analyses to address right-skewed distributions.
+
+\subsection{Allergic Sensitization Outcomes}
+
+Allergen-specific IgE levels were measured in serum samples using the Pharmacia Diagnostics ImmunoCAP system. Sensitization to each allergen was defined as a serum-specific IgE concentration $\geq$ 0.35 kU/L, the standard clinical threshold indicating allergic sensitization. The primary outcomes were binary indicators of sensitization to each indoor allergen. A secondary outcome was sensitization to any indoor allergen (positive to at least one of the six allergen categories).
+
+\subsection{Covariates}
+
+Demographic and socioeconomic covariates were obtained from the NHANES demographic questionnaire and included: age (continuous, in years), sex (male/female), race/ethnicity (Non-Hispanic White, Non-Hispanic Black, Mexican American), and family poverty income ratio (PIR; ratio of family income to the federal poverty threshold, continuous). Education level was available for adults aged 20 years and older but was not included in primary models to maximize sample size across age groups.
+
+\subsection{Data Quality and Exclusions}
+
+Participants were excluded if they had missing exposure data, missing outcome data, missing covariates (age, sex, race/ethnicity, PIR), or missing/zero sample weights. Consistent with the analytic approach specified in our pre-analysis plan, all continuous variables were screened for extreme outliers defined as $|z| > 4$, and observations exceeding this threshold were excluded. For categorical variables, levels with less than 5\% of total observations were flagged for potential exclusion or collapsing; however, no categorical exclusions were required in this analysis. A STROBE-compliant flow diagram documents all exclusions and the final analytic sample size (Figure \ref{fig:strobe}).
+
+\subsection{Statistical Analysis}
+
+All analyses incorporated NHANES complex survey design elements using the 2-year allergy component sample weight (WTAL2YR), primary sampling unit (SDMVPSU), and stratification variable (SDMVSTRA). Variance estimation employed Taylor series linearization as recommended for NHANES analyses.
+
+Descriptive statistics included survey-weighted means and standard deviations for continuous variables and weighted percentages with 95\% confidence intervals (CIs) for categorical variables. Allergen exposure distributions were characterized by geometric means, medians, interquartile ranges (IQRs), and ranges.
+
+The primary analysis employed survey-weighted logistic regression to estimate associations between allergen exposures and corresponding sensitization outcomes. For each allergen, we fit: (1) an unadjusted model with the log-transformed allergen concentration as the sole predictor, and (2) an adjusted model additionally including age, sex, race/ethnicity, and PIR. Results are expressed as odds ratios (ORs) with 95\% CIs per log-unit increase in allergen concentration.
+
+Dose-response relationships were assessed by categorizing allergen concentrations into exposure quartiles, with the lowest quartile serving as the reference category. Linear trend tests evaluated whether sensitization odds increased monotonically across quartiles.
+
+Given multiple hypothesis testing (six primary exposure-outcome pairs), the Benjamini-Hochberg False Discovery Rate (FDR) procedure was applied with $q = 0.05$. Both raw $p$-values and FDR-adjusted $q$-values are reported.
+
+All analyses were conducted using Python 3.12 with the pandas, numpy, scipy, and statsmodels packages. Statistical significance was defined as $p < 0.05$ (two-tailed) for individual tests.
+
+%----------------------------------------------------------------------
+% RESULTS
+%----------------------------------------------------------------------
+\section{Results}
+
+\subsection{Study Population}
+
+Figure \ref{fig:strobe} presents the STROBE flow diagram detailing participant selection. Of 10,348 total NHANES 2005--2006 participants, 9,440 had records in both the allergen dust and IgE datasets. After excluding participants with missing exposure data (n = 2,608), missing outcome data (n = 1,201), missing covariates (n = 459), missing or zero sample weights (n = 2,477), and extreme outliers (n = 413), the final analytic sample comprised 4,908 participants.
+
+Table \ref{tab:characteristics} presents the characteristics of the study population. The mean age was 30.6 years (SD = 23.3), with 49.5\% male and 50.5\% female. The racial/ethnic distribution included Non-Hispanic White (40.0\%), Non-Hispanic Black (30.0\%), and Mexican American (30.0\%). Approximately one-quarter (25.5\%) of participants lived below the federal poverty level.
+
+\subsection{Indoor Allergen Exposure Distributions}
+
+Table \ref{tab:exposure} presents the distribution of indoor allergen concentrations in bedroom floor dust. Dog allergen (Can f 1) had the highest geometric mean concentration (11.92 ng/g), followed by cat allergen (Fel d 1; 8.70 ng/g) and dust mite allergens (Der p 1: 2.48 ng/g; Der f 1: 2.40 ng/g). Cockroach allergen (Bla g 1) concentrations were substantially lower (geometric mean 0.03 U/g), consistent with its more focal distribution in affected households. Figure \ref{fig:exposure} displays the distribution of log-transformed allergen concentrations.
+
+\subsection{Prevalence of Allergic Sensitization}
+
+Table \ref{tab:sensitization} presents the prevalence of allergic sensitization to indoor allergens. Overall, 31.1\% (weighted) of the U.S. population was sensitized to at least one indoor allergen. Dust mite sensitization was most prevalent, with 16.6\% sensitized to \textit{D. pteronyssinus} and 16.1\% to \textit{D. farinae}. Cat dander sensitization affected 11.2\% of the population, followed by dog dander (10.6\%), German cockroach (8.9\%), and mouse urinary protein (8.1\%). Figure \ref{fig:sensitization} displays sensitization prevalence by allergen type.
+
+\subsection{Associations Between Allergen Exposure and Sensitization}
+
+Table \ref{tab:regression} presents the results of logistic regression analyses examining associations between allergen exposures and corresponding sensitization outcomes. In unadjusted models, dust mite allergen exposures were significantly associated with dust mite sensitization (Der p 1: OR = 1.09, 95\% CI: 1.05--1.13; Der f 1: OR = 1.08, 95\% CI: 1.05--1.12). Cat and dog allergen exposures were also significantly associated with their respective sensitization outcomes (cat: OR = 1.05, 95\% CI: 1.03--1.08; dog: OR = 1.04, 95\% CI: 1.01--1.08). Notably, cockroach allergen exposure demonstrated a significant unadjusted association with cockroach sensitization (OR = 1.18, 95\% CI: 1.05--1.31).
+
+After adjustment for age, sex, race/ethnicity, and poverty income ratio, dust mite and pet allergen associations remained significant and were slightly strengthened. Each log-unit increase in Der p 1 concentration was associated with 10\% higher odds of \textit{D. pteronyssinus} sensitization (adjusted OR = 1.10, 95\% CI: 1.06--1.14, $p < 0.0001$). An identical effect magnitude was observed for Der f 1 and \textit{D. farinae} sensitization (adjusted OR = 1.10, 95\% CI: 1.06--1.14, $p < 0.0001$). Dog allergen exposure was significantly associated with dog sensitization (adjusted OR = 1.06, 95\% CI: 1.02--1.10, $p = 0.0008$), as was cat allergen exposure with cat sensitization (adjusted OR = 1.05, 95\% CI: 1.02--1.08, $p = 0.0013$).
+
+In contrast, the association between cockroach allergen exposure and sensitization was completely attenuated after adjustment (adjusted OR = 1.04, 95\% CI: 0.93--1.16, $p = 0.49$). Mouse allergen exposure was not significantly associated with mouse sensitization in either unadjusted (OR = 0.99, 95\% CI: 0.93--1.04) or adjusted (OR = 0.97, 95\% CI: 0.92--1.03, $p = 0.38$) models.
+
+Figure \ref{fig:forest} presents a forest plot of adjusted odds ratios for all exposure-sensitization pairs, highlighting the significant associations for dust mites and pet allergens and the null findings for cockroach and mouse allergens.
+
+\subsection{Dose-Response Relationships}
+
+Table \ref{tab:dose_response} presents dose-response associations across allergen exposure quartiles. For dust mite allergens, participants in the second quartile of exposure (vs. the lowest quartile) had significantly elevated odds of sensitization (Der p 1 Q2: OR = 1.58, 95\% CI: 1.35--1.84; Der f 1 Q2: OR = 1.41, 95\% CI: 1.20--1.65). Dog allergen demonstrated a clear dose-response pattern, with odds ratios increasing across quartiles (Q2: OR = 1.52; Q3: OR = 1.67; Q4: OR = 1.69). Cat allergen showed a significant association only in the highest exposure quartile (Q4: OR = 1.40, 95\% CI: 1.01--1.92). Neither cockroach nor mouse allergen exposure demonstrated significant dose-response relationships with sensitization.
+
+%----------------------------------------------------------------------
+% DISCUSSION
+%----------------------------------------------------------------------
+\section{Discussion}
+
+\subsection{Principal Findings}
+
+This nationally representative study of NHANES 2005--2006 data demonstrated that approximately one-third of the U.S. population (31.1\%) is sensitized to at least one indoor allergen, confirming the substantial public health burden of allergic sensitization. Our primary hypothesis---that higher indoor allergen concentrations would be associated with increased odds of corresponding sensitization---was supported for dust mites and pet allergens but not for cockroach or mouse allergens.
+
+The strongest associations were observed for dust mite allergens, with each log-unit increase in concentration associated with 10\% higher odds of sensitization. Cat and dog allergens demonstrated more modest but statistically significant associations. The complete attenuation of the initially significant cockroach allergen association after adjustment for sociodemographic factors suggests substantial confounding by race/ethnicity and socioeconomic status.
+
+\subsection{Comparison with Previous Literature}
+
+Our weighted sensitization prevalence of 31.1\% for any indoor allergen is somewhat lower than the 43.7\% reported by Salo et al. using the same NHANES cycle \cite{salo2014prevalence}. This discrepancy reflects methodological differences: Salo et al. examined a broader panel of 19 allergens including outdoor and food allergens, whereas our analysis focused on six indoor allergens with matched dust exposure measurements. Our allergen-specific prevalence estimates for dust mites (16--17\%) and pet allergens (10--11\%) align closely with published national estimates.
+
+The significant dose-response relationships observed for dust mite allergens are consistent with the foundational work of Sporik et al., who established threshold concentrations associated with sensitization risk \cite{sporik1990house}. Our continuous exposure models extend this work by demonstrating graded associations across the exposure spectrum, suggesting that even modest reductions in household dust mite levels could meaningfully reduce sensitization risk at the population level.
+
+The attenuation of cockroach allergen associations after sociodemographic adjustment is consistent with documented disparities in pest allergen exposure. Olmedo et al. demonstrated higher cockroach and mouse allergen concentrations in disadvantaged neighborhoods \cite{olmedo2011neighborhood}, and Simons et al. documented substantial differences between inner-city and suburban environments \cite{simons2007indoor}. Our findings suggest that the crude association between cockroach exposure and sensitization may be confounded by underlying socioeconomic gradients rather than reflecting a direct causal relationship in this cross-sectional analysis.
+
+\subsection{Biological Plausibility}
+
+The strong, consistent associations for dust mite allergens align with their established role as dominant sensitizing agents. Dust mite major allergens (Der p 1, Der f 1) possess intrinsic proteolytic activity that enhances allergenic potential by disrupting epithelial tight junctions and facilitating allergen penetration across mucosal barriers \cite{sporik1990house}. This biological activity provides mechanistic support for the dose-response relationship observed.
+
+The null findings for cockroach and mouse allergens may reflect the complex interplay between allergen exposure and microbial co-exposures. The hygiene hypothesis posits that early-life microbial exposures promote immune tolerance \cite{thorne2015endotoxin}. High endotoxin environments---characteristic of homes with pest infestations---may induce Th1-skewed immune responses that counteract sensitization, potentially masking the pro-allergic effects of pest allergens.
+
+\subsection{Clinical and Public Health Implications}
+
+Our findings support the clinical rationale for dust mite avoidance measures in sensitized individuals. Evidence-based interventions include impermeable mattress encasements, frequent washing of bedding in hot water, and humidity control \cite{vojta2001effects}. For pet allergens, shared decision-making should weigh the significant but modest exposure-sensitization relationship against the practical costs of pet removal.
+
+The confounding of cockroach allergen associations by socioeconomic factors underscores the importance of addressing housing conditions as a determinant of allergic disease \cite{rauh2002deteriorated}. Integrated pest management programs in public housing have demonstrated effectiveness in reducing allergen levels \cite{arbes2003abatement}.
+
+\subsection{Strengths and Limitations}
+
+Strengths of this study include its nationally representative sample, matched exposure-sensitization assessment, comprehensive covariate adjustment, rigorous outlier screening, and appropriate incorporation of complex survey design elements.
+
+Several limitations warrant consideration. First, the cross-sectional design precludes establishing temporal precedence between exposure and sensitization. Sensitized individuals may modify their environments in ways that affect measured allergen levels, introducing reverse causation bias. Second, single time-point measurements of both exposure and outcome may not accurately represent chronic exposure history. Third, despite adjustment for key covariates, residual confounding by unmeasured factors (housing characteristics, genetic susceptibility, geographic climate) may persist. Fourth, the analytic sample represented 52\% of the original NHANES allergy component participants after exclusions, and if excluded participants differed systematically from included participants, selection bias could affect estimates.
+
+%----------------------------------------------------------------------
+% CONCLUSION
+%----------------------------------------------------------------------
+\section{Conclusion}
+
+This cross-sectional analysis of NHANES 2005--2006 data confirms that indoor allergen sensitization affects nearly one-third of the U.S. population and demonstrates significant dose-response relationships between dust mite and pet allergen exposures and their corresponding sensitization outcomes. The strongest associations were observed for dust mite allergens, with each log-unit increase in concentration associated with 10\% higher odds of sensitization. Cockroach and mouse allergen associations were attenuated to null after sociodemographic adjustment, highlighting the complex interplay between environmental exposure and social determinants of health.
+
+These findings support continued clinical emphasis on dust mite and pet allergen avoidance for allergic disease prevention while underscoring the need for longitudinal research to clarify causal relationships. Addressing indoor environmental quality---particularly in disadvantaged communities---should remain a public health priority for reducing the burden of allergic disease.
+
+%----------------------------------------------------------------------
+% ACKNOWLEDGMENTS
+%----------------------------------------------------------------------
+\section*{Acknowledgments}
+
+This research utilized public-use data from the National Health and Nutrition Examination Survey (NHANES) conducted by the Centers for Disease Control and Prevention (CDC) National Center for Health Statistics (NCHS). We thank the NHANES participants and the NCHS staff for their contributions to this valuable public health resource.
+
+%----------------------------------------------------------------------
+% CONFLICTS OF INTEREST
+%----------------------------------------------------------------------
+\section*{Conflicts of Interest}
+
+The authors declare no conflicts of interest.
+
+%----------------------------------------------------------------------
+% FUNDING
+%----------------------------------------------------------------------
+\section*{Funding}
+
+This research received no external funding.
+
+%----------------------------------------------------------------------
+% DATA AVAILABILITY
+%----------------------------------------------------------------------
+\section*{Data Availability}
+
+All data analyzed in this study are publicly available from the NHANES website at \url{https://wwwn.cdc.gov/nchs/nhanes/}.
+
+\newpage
+
+%----------------------------------------------------------------------
+% REFERENCES
+%----------------------------------------------------------------------
+\bibliographystyle{unsrtnat}
+\bibliography{../01-literature/references}
+
+\newpage
+
+%----------------------------------------------------------------------
+% TABLES
+%----------------------------------------------------------------------
+
+\input{../04-analysis/outputs/tables/table1_characteristics}
+
+\input{../04-analysis/outputs/tables/table2_exposure}
+
+\input{../04-analysis/outputs/tables/table3_sensitization}
+
+\input{../04-analysis/outputs/tables/table4_regression}
+
+\input{../04-analysis/outputs/tables/table5_dose_response}
+
+\newpage
+
+%----------------------------------------------------------------------
+% FIGURES
+%----------------------------------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../04-analysis/outputs/figures/strobe_diagram.png}
+\caption{\textbf{STROBE Flow Diagram.} Participant selection for the NHANES 2005--2006 indoor allergen exposure and allergic sensitization study. Of 10,348 total NHANES participants, 4,908 were included in the final analytic sample after exclusions for missing data and extreme outliers.}
+\label{fig:strobe}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../04-analysis/outputs/figures/exposure_distributions.png}
+\caption{\textbf{Distribution of Indoor Allergen Concentrations.} Log-transformed allergen concentrations in bedroom floor dust samples from NHANES 2005--2006 participants (n = 4,908). Distributions are shown for dust mite allergens (Der p 1, Der f 1), pet allergens (Fel d 1, Can f 1), cockroach allergen (Bla g 1), and mouse allergen (Mus m 1).}
+\label{fig:exposure}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../04-analysis/outputs/figures/sensitization_prevalence.png}
+\caption{\textbf{Prevalence of Allergic Sensitization to Indoor Allergens.} Survey-weighted prevalence of allergic sensitization (allergen-specific IgE $\geq$ 0.35 kU/L) to indoor allergens in the U.S. population, NHANES 2005--2006 (n = 4,908). Error bars represent 95\% confidence intervals.}
+\label{fig:sensitization}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../04-analysis/outputs/figures/forest_plot.png}
+\caption{\textbf{Forest Plot of Associations Between Indoor Allergen Exposure and Sensitization.} Adjusted odds ratios (95\% confidence intervals) for the association between each allergen exposure (per log-unit increase) and corresponding sensitization outcome. Models adjusted for age, sex, race/ethnicity, and poverty income ratio. Vertical dashed line indicates null effect (OR = 1.0).}
+\label{fig:forest}
+\end{figure}
+
+\end{document}

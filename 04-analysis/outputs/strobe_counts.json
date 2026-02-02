@@ -1,0 +1,12 @@
+{
+  "initial_aldust": 9440,
+  "initial_alige": 9440,
+  "initial_demo": 10348,
+  "after_merge": 9440,
+  "missing_exposure": 2608,
+  "missing_outcome": 1201,
+  "missing_covariates": 459,
+  "missing_weights": 2477,
+  "outliers_removed": 413,
+  "final_sample": 4908
+}

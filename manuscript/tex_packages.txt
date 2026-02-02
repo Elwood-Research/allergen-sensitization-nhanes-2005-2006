@@ -1,0 +1,17 @@
+geometry
+setspace
+amsmath
+amssymb
+graphicx
+booktabs
+array
+multirow
+longtable
+float
+caption
+subcaption
+inputenc
+fontenc
+times
+natbib
+hyperref
